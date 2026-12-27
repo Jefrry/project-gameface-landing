@@ -1,4 +1,5 @@
 ---
+import WindowsDownloadButton from '~/components/common/WindowsDownloadButton.astro';
 import { PROJECT_REPOSITORY_URL } from '~/constants/common/site';
 import { TRANSLATIONS } from '~/constants/common/translations';
 import type { Language } from '~/types/language/language';
@@ -33,26 +34,10 @@ const copy = TRANSLATIONS[language];
     <div
       class="mt-1 grid w-full gap-2.5 hero-narrow:flex hero-narrow:w-auto hero-narrow:flex-wrap hero-narrow:justify-center hero-tablet:gap-3"
     >
-      <button
-        type="button"
-        disabled
-        class="hero-action border-transparent bg-action text-white shadow-[0_3px_8px_#185abc20]"
-      >
-        <svg
-          class="size-[21px] shrink-0"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path
-            d="M2 5l9-1.3v7.6H2V5zm10.4-1.5L22 2v9.3h-9.6V3.5zM2 12.7h9v7.6L2 19v-6.3zm10.4 0H22V22l-9.6-1.5v-7.8z"
-          ></path>
-        </svg>
-        {copy.download}
-      </button>
+      <WindowsDownloadButton {language} />
       <a
         href={PROJECT_REPOSITORY_URL}
-        class="hero-action border-[#9ebbe3] bg-white text-brand hover:border-brand hover:bg-[#eef5ff] motion-safe:transition-colors"
+        class="action-button border-[#9ebbe3] bg-white text-brand hover:border-brand hover:bg-[#eef5ff] motion-safe:transition-colors"
       >
         <svg
           class="size-[21px] shrink-0"
@@ -70,11 +55,3 @@ const copy = TRANSLATIONS[language];
   </div>
   <GestureDiagram {language} />
 </section>
-
-<style>
-  @reference '../../assets/css/main.css';
-
-  .hero-action {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] border px-[15px] py-[13px] text-center text-[0.98rem] leading-tight font-bold hero-tablet:min-h-[54px] hero-tablet:px-[22px] hero-tablet:py-3.5;
-  }
-</style>

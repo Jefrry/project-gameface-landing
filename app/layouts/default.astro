@@ -1,5 +1,6 @@
 ---
 import '~/assets/css/main.css';
+import Footer from '~/components/common/Footer.astro';
 import Header from '~/components/common/Header.astro';
 import { SITE_ICON, SITE_NAME } from '~/constants/common/site';
 import { TRANSLATIONS } from '~/constants/common/translations';
@@ -33,5 +34,6 @@ const { language, title, description } = Astro.props;
     </a>
     <Header {language} />
     <slot />
+    <Footer {language} />
   </body>
 </html>

@@ -11,6 +11,7 @@ interface Translation {
   sections: Record<(typeof NAVIGATION_SECTIONS)[number], string>;
   download: string;
   github: string;
+  footerAttribution: string;
   diagram: {
     gestures: string;
     control: string;
@@ -30,6 +31,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     sections: { features: 'Features' },
     download: 'Download for Windows',
     github: 'View on GitHub',
+    footerAttribution: 'Based on the original project by Google',
     diagram: {
       gestures: 'Facial gestures',
       control: 'Computer control',
@@ -48,6 +50,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     sections: { features: 'Возможности' },
     download: 'Скачать для Windows',
     github: 'Открыть на GitHub',
+    footerAttribution: 'Основано на оригинальном проекте Google',
     diagram: {
       gestures: 'Лицевые жесты',
       control: 'Управление компьютером',

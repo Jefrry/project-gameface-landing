@@ -1,0 +1,34 @@
+---
+import {
+  PROJECT_LICENSE_URL,
+  PROJECT_REPOSITORY_URL,
+} from '~/constants/common/site';
+import { TRANSLATIONS } from '~/constants/common/translations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+---
+
+<footer class="border-t border-line">
+  <div
+    class="shell flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 py-[22px] text-center text-[0.85rem] text-[#526074] hero-tablet:gap-[22px]"
+  >
+    <a href={PROJECT_REPOSITORY_URL}>GitHub</a>
+    <a href={PROJECT_LICENSE_URL}>Apache 2.0</a>
+    <span class="basis-full hero-tablet:basis-auto">
+      {TRANSLATIONS[language].footerAttribution}
+    </span>
+  </div>
+</footer>
+
+<style>
+  @reference '../../assets/css/main.css';
+
+  a {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-brand hover:underline;
+  }
+</style>

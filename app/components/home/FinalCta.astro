@@ -1,0 +1,30 @@
+---
+import WindowsDownloadButton from '~/components/common/WindowsDownloadButton.astro';
+import { FINAL_CTA_TITLES } from '~/constants/home/finalCtaTranslations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+---
+
+<section
+  class="shell pb-[34px] hero-tablet:pb-14"
+  aria-labelledby="final-cta-title"
+>
+  <div
+    class="grid justify-items-center gap-5 rounded-[22px] bg-[#e2eeff] px-4 py-8 text-center hero-tablet:px-6 hero-tablet:py-[45px]"
+  >
+    <h2
+      id="final-cta-title"
+      class="text-[clamp(1.8rem,3vw,2.65rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance wrap-anywhere text-[#172f55]"
+    >
+      {FINAL_CTA_TITLES[language]}
+    </h2>
+    <div class="mt-1 grid w-full hero-narrow:w-auto">
+      <WindowsDownloadButton {language} focusable />
+    </div>
+  </div>
+</section>

@@ -53,6 +53,10 @@
   }
 }
 
+@utility action-button {
+  @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] border px-[15px] py-[13px] text-center text-[0.98rem] leading-tight font-bold hero-tablet:min-h-[54px] hero-tablet:px-[22px] hero-tablet:py-3.5;
+}
+
 @layer base {
   html {
     color-scheme: light;
