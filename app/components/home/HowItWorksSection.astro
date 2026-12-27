@@ -1,0 +1,50 @@
+---
+import { HOW_ID, HOW_IT_WORKS_TRANSLATIONS } from '~/constants/home/howItWorks';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { title, steps } = HOW_IT_WORKS_TRANSLATIONS[Astro.props.language];
+---
+
+<section
+  aria-labelledby={HOW_ID}
+  class="border-y border-[#e9eff7] bg-[#f5f8fc] py-12 hero-tablet:py-[73px]"
+>
+  <div class="shell">
+    <h2
+      id={HOW_ID}
+      tabindex="-1"
+      class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance wrap-break-word hero-tablet:mb-[34px]"
+    >
+      {title}
+    </h2>
+    <ol
+      role="list"
+      class="grid gap-[22px] hero-tablet:grid-cols-3 hero-tablet:gap-7"
+    >
+      {
+        steps.map(({ title, description }, index) => (
+          <li class="flex min-w-0 items-start gap-3.5">
+            <span
+              aria-hidden="true"
+              class="grid size-[42px] shrink-0 place-items-center rounded-full bg-blue-soft text-[1.15rem] font-[750] text-[#12488f]"
+            >
+              {index + 1}
+            </span>
+            <div class="min-w-0 wrap-break-word">
+              <h3 class="mt-1 mb-2 text-[1.13rem] leading-[1.13] font-bold tracking-[-0.035em] text-balance">
+                {title}
+              </h3>
+              <p class="text-[0.96rem] leading-[1.6] text-[#4b5b70]">
+                {description}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

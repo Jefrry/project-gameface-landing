@@ -1,0 +1,46 @@
+---
+import {
+  USE_CASE_ICONS,
+  USE_CASE_TRANSLATIONS,
+  USE_CASES,
+} from '~/constants/home/useCases';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { title, cards } = USE_CASE_TRANSLATIONS[Astro.props.language];
+---
+
+<section class="shell py-12 hero-tablet:py-[73px]" aria-labelledby="use-cases">
+  <h2
+    id="use-cases"
+    class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance wrap-break-word hero-tablet:mb-[34px]"
+  >
+    {title}
+  </h2>
+  <ul role="list" class="grid gap-4 hero-tablet:grid-cols-2 hero-tablet:gap-5">
+    {
+      USE_CASES.map((useCase) => (
+        <li class="flex min-w-0 items-start gap-[13px] rounded-[18px] border border-line bg-white px-[17px] py-5 hero-tablet:gap-[18px] hero-tablet:p-[27px]">
+          <div class="grid size-12 shrink-0 place-items-center rounded-[14px] bg-[#e8f1ff] hero-tablet:size-[58px]">
+            <img
+              src={USE_CASE_ICONS[useCase]}
+              alt=""
+              width="30"
+              height="30"
+              class="size-[25px] hero-tablet:size-[30px]"
+            />
+          </div>
+          <div class="min-w-0 wrap-break-word">
+            <h3 class="mt-0.5 mb-2 text-[1.35rem] leading-[1.13] font-bold tracking-[-0.035em] text-balance">
+              {cards[useCase].title}
+            </h3>
+            <p class="text-[#4b5b70]">{cards[useCase].description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
