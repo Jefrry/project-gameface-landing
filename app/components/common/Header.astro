@@ -17,11 +17,11 @@ const { languageNavigation, menu } = TRANSLATIONS[language];
   class="sticky top-0 z-10 border-b border-[#e8edf4] bg-white/97 backdrop-blur-md"
 >
   <div
-    class="shell flex min-h-16 items-center gap-x-2 py-1 hero-tablet:min-h-[76px] hero-tablet:gap-x-[18px] hero-desktop:gap-x-[30px]"
+    class="shell flex min-h-16 flex-wrap items-center gap-x-2 py-1 hero-tablet:min-h-[76px] hero-tablet:gap-x-[18px] hero-desktop:gap-x-[30px]"
   >
     <a
       href={LANGUAGES[language].path}
-      class="me-auto inline-flex min-h-11 min-w-0 items-center gap-1.5 text-[0.89rem] leading-tight font-[760] tracking-[-0.035em] hero-tablet:gap-2.5 hero-tablet:text-[1.07rem]"
+      class="me-auto inline-flex min-h-11 min-w-0 max-w-max grow basis-[8em] items-center gap-1.5 text-[0.89rem] leading-tight font-[760] tracking-[-0.035em] hero-tablet:gap-2.5 hero-tablet:text-[1.07rem]"
     >
       <img
         src={SITE_ICON}
@@ -47,7 +47,7 @@ const { languageNavigation, menu } = TRANSLATIONS[language];
             lang={code}
             hreflang={code}
             aria-current={code === language ? 'page' : undefined}
-            class="grid min-h-11 min-w-11 place-items-center rounded-md px-2 text-[0.83rem] font-bold text-[#536274] hover:underline aria-[current=page]:bg-blue-soft aria-[current=page]:text-[#0b418f] aria-[current=page]:underline"
+            class="grid min-h-[44px] min-w-[44px] place-items-center rounded-md px-2 text-[0.83rem] font-bold text-[#536274] hover:underline aria-[current=page]:bg-blue-soft aria-[current=page]:text-[#0b418f] aria-[current=page]:underline"
           >
             {code.toUpperCase()}
             <span class="sr-only"> — {name}</span>
@@ -57,7 +57,7 @@ const { languageNavigation, menu } = TRANSLATIONS[language];
     </nav>
     <details class="shrink-0 hero-tablet:hidden" data-mobile-menu>
       <summary
-        class="grid size-11 cursor-pointer list-none place-items-center rounded-lg bg-[#f5f8fc] [&::-webkit-details-marker]:hidden"
+        class="grid size-[44px] cursor-pointer list-none place-items-center rounded-lg bg-[#f5f8fc] [&::-webkit-details-marker]:hidden"
       >
         <span class="sr-only">{menu}</span>
         <svg
@@ -75,7 +75,7 @@ const { languageNavigation, menu } = TRANSLATIONS[language];
       </summary>
       <SectionNavigation
         {language}
-        class="absolute inset-x-0 top-full grid max-h-(--mobile-menu-max-height) overflow-y-auto border-y border-line bg-white px-6 pt-1 pb-[18px]"
+        class="absolute inset-x-0 top-full grid max-h-(--mobile-menu-max-height) overflow-y-auto border-y border-line bg-white px-6 pt-2 pb-[18px]"
       />
     </details>
   </div>
