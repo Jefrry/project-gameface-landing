@@ -66,7 +66,9 @@ for (const copy of locales) {
       }
 
       await expect(
-        main.getByRole('button', { name: copy.download }),
+        main
+          .getByRole('region', { name: copy.heading })
+          .getByRole('button', { name: copy.download }),
       ).toBeDisabled();
       await expect(
         main.getByRole('link', { name: copy.github }),

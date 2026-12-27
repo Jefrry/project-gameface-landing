@@ -1,0 +1,30 @@
+---
+import { TRANSLATIONS } from '~/constants/common/translations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+  focusable?: boolean;
+}
+
+const { language, focusable = false } = Astro.props;
+---
+
+<button
+  type="button"
+  disabled={!focusable}
+  aria-disabled={focusable ? 'true' : undefined}
+  class="action-button border-transparent bg-action text-white shadow-[0_3px_8px_#185abc20]"
+>
+  <svg
+    class="size-[21px] shrink-0"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path
+      d="M2 5l9-1.3v7.6H2V5zm10.4-1.5L22 2v9.3h-9.6V3.5zM2 12.7h9v7.6L2 19v-6.3zm10.4 0H22V22l-9.6-1.5v-7.8z"
+    ></path>
+  </svg>
+  {TRANSLATIONS[language].download}
+</button>
