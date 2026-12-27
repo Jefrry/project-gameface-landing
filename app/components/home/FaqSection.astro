@@ -1,0 +1,52 @@
+---
+import { TRANSLATIONS } from '~/constants/common/translations';
+import { FAQ_ID, FAQ_ITEMS } from '~/constants/home/faq';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+---
+
+<section
+  class="shell pt-2 pb-12 hero-tablet:pt-3 hero-tablet:pb-[73px]"
+  aria-labelledby={FAQ_ID}
+>
+  <h2
+    id={FAQ_ID}
+    tabindex="-1"
+    class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] hero-tablet:mb-[34px]"
+  >
+    {TRANSLATIONS[language].sections[FAQ_ID]}
+  </h2>
+  <div class="mx-auto grid max-w-[50rem] gap-2.5">
+    {
+      FAQ_ITEMS[language].map(({ question, answer }) => (
+        <details class="group rounded-xl border border-line bg-white open:bg-[#f9fbff]">
+          <summary class="flex min-h-[3.875rem] cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-[15px] leading-[1.4] font-[650] hover:text-brand group-open:text-brand [&::-webkit-details-marker]:hidden">
+            <span class="min-w-0 wrap-anywhere">{question}</span>
+            <svg
+              class="shrink-0 text-brand"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 10h10" />
+              <path class="group-open:hidden" data-plus-stroke d="M10 5v10" />
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-[0.98rem] wrap-anywhere text-muted">
+            {answer}
+          </p>
+        </details>
+      ))
+    }
+  </div>
+</section>

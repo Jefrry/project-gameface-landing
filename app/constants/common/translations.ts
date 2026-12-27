@@ -28,7 +28,11 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     languageNavigation: 'Language',
     sectionNavigation: 'Main navigation',
     menu: 'Menu',
-    sections: { features: 'Features', how: HOW_IT_WORKS_TRANSLATIONS.en.title },
+    sections: {
+      features: 'Features',
+      how: HOW_IT_WORKS_TRANSLATIONS.en.title,
+      faq: 'FAQ',
+    },
     download: 'Download for Windows',
     github: 'View on GitHub',
     diagram: {
@@ -49,6 +53,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     sections: {
       features: 'Возможности',
       how: HOW_IT_WORKS_TRANSLATIONS.ru.title,
+      faq: 'FAQ',
     },
     download: 'Скачать для Windows',
     github: 'Открыть на GitHub',
