@@ -1,0 +1,34 @@
+# Dependencies and package-manager local data
+node_modules/
+.pnpm-store/
+
+# Astro/Vite build output and caches
+dist/
+.astro/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Tests and generated reports
+coverage/
+playwright-report/
+test-results/
+playwright/.cache/
+lighthouse-reports/
+
+# Logs
+*.log
+
+# Operating system / IDE local files
+.DS_Store
+Thumbs.db
+.idea/
+
+# Disposable landing design prototype (keep specs and issue tickets tracked)
+/.scratch/landing/prototype/
