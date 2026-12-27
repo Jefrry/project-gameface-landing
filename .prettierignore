@@ -1,6 +1,7 @@
 .astro
 .scratch
 dist
+dist-indexing-check
 docs
 AGENTS.md
 GLOSSARY.md

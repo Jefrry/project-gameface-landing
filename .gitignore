@@ -4,6 +4,7 @@ node_modules/
 
 # Astro/Vite build output and caches
 dist/
+dist-indexing-check/
 .astro/
 .vite/
 *.tsbuildinfo

@@ -13,8 +13,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "astro build && playwright test",
+    "test": "astro build && pnpm run build:indexing-check && playwright test",
     "build": "astro build",
+    "build:indexing-check": "astro build --mode indexing-check --outDir dist-indexing-check",
+    "preview:indexing-check": "astro preview --outDir dist-indexing-check --host 127.0.0.1 --port 4322",
     "preview": "astro preview"
   },
   "dependencies": {

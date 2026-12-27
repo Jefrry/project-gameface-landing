@@ -3,9 +3,9 @@ import FaqSection from '~/components/home/FaqSection.astro';
 import FeaturesSection from '~/components/home/FeaturesSection.astro';
 import FinalCta from '~/components/home/FinalCta.astro';
 import HeroSection from '~/components/home/HeroSection.astro';
+import HomeMetadata from '~/components/home/HomeMetadata.astro';
 import HowItWorksSection from '~/components/home/HowItWorksSection.astro';
 import UseCasesSection from '~/components/home/UseCasesSection.astro';
-import { TRANSLATIONS } from '~/constants/common/translations';
 import DefaultLayout from '~/layouts/default.astro';
 import type { Language } from '~/types/language/language';
 
@@ -14,10 +14,10 @@ interface Props {
 }
 
 const { language } = Astro.props;
-const { title, description } = TRANSLATIONS[language];
 ---
 
-<DefaultLayout {language} {title} {description}>
+<DefaultLayout {language}>
+  <HomeMetadata slot="head" {language} />
   <main id="content" tabindex="-1">
     <HeroSection {language} />
     <FeaturesSection {language} />

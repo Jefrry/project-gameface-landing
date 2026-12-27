@@ -2,28 +2,38 @@
 import '~/assets/css/main.css';
 import Footer from '~/components/common/Footer.astro';
 import Header from '~/components/common/Header.astro';
-import { SITE_ICON, SITE_NAME } from '~/constants/common/site';
+import { isIndexingCheck } from '~/constants/common/indexing';
+import { SITE_ICON } from '~/constants/common/site';
 import { TRANSLATIONS } from '~/constants/common/translations';
 import type { Language } from '~/types/language/language';
 
 interface Props {
   language: Language;
-  title: string;
-  description: string;
 }
 
-const { language, title, description } = Astro.props;
+const { language } = Astro.props;
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const yandexVerification = process.env.YANDEX_SITE_VERIFICATION;
 ---
 
 <!doctype html>
-<html lang={language}>
+<html lang={language} prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="description" content={description} />
+    {!isIndexingCheck && <meta name="robots" content="noindex" />}
+    {
+      googleVerification && (
+        <meta name="google-site-verification" content={googleVerification} />
+      )
+    }
+    {
+      yandexVerification && (
+        <meta name="yandex-verification" content={yandexVerification} />
+      )
+    }
     <link rel="icon" type="image/png" href={SITE_ICON} />
-    <title>{title} | {SITE_NAME}</title>
+    <slot name="head" />
   </head>
   <body>
     <a
