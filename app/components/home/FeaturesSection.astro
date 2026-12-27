@@ -1,0 +1,51 @@
+---
+import { FEATURE_TRANSLATIONS } from '~/constants/home/featureTranslations';
+import { FEATURES, FEATURES_ID } from '~/constants/home/features';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { title, cards } = FEATURE_TRANSLATIONS[Astro.props.language];
+---
+
+<section
+  class="shell py-12 hero-tablet:py-[73px]"
+  aria-labelledby={FEATURES_ID}
+>
+  <h2
+    id={FEATURES_ID}
+    tabindex="-1"
+    class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance hero-tablet:mb-[34px]"
+  >
+    {title}
+  </h2>
+  <ul
+    role="list"
+    class="grid gap-3 hero-narrow:grid-cols-2 hero-tablet:grid-cols-3 hero-tablet:gap-4"
+  >
+    {
+      FEATURES.map((feature) => (
+        <li class="flex min-w-0 items-start gap-3 rounded-2xl border border-line bg-white p-[18px] hero-narrow:flex-col hero-tablet:gap-4 hero-tablet:p-6">
+          <div class="grid size-[42px] shrink-0 place-items-center rounded-[13px] bg-[#e8f1ff] hero-narrow:size-12">
+            <img
+              src={`/assets/features/${feature}.svg`}
+              alt=""
+              width="26"
+              height="26"
+            />
+          </div>
+          <div class="min-w-0">
+            <h3 class="mt-0.5 mb-[5px] text-[1.07rem] leading-[1.13] font-bold tracking-[-0.035em] wrap-break-word hero-narrow:mt-0 hero-narrow:mb-2 hero-narrow:text-[1.13rem]">
+              {cards[feature].title}
+            </h3>
+            <p class="text-[0.96rem] leading-[1.6] wrap-break-word text-[#4b5b70]">
+              {cards[feature].description}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

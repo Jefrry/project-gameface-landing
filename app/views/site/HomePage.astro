@@ -1,6 +1,7 @@
 ---
-import HeroSection from '~/components/landing/HeroSection.astro';
-import { TRANSLATIONS } from '~/constants/site/translations';
+import FeaturesSection from '~/components/home/FeaturesSection.astro';
+import HeroSection from '~/components/home/HeroSection.astro';
+import { TRANSLATIONS } from '~/constants/common/translations';
 import DefaultLayout from '~/layouts/default.astro';
 import type { Language } from '~/types/language/language';
 
@@ -15,5 +16,6 @@ const { title, description } = TRANSLATIONS[language];
 <DefaultLayout {language} {title} {description}>
   <main id="content" tabindex="-1">
     <HeroSection {language} />
+    <FeaturesSection {language} />
   </main>
 </DefaultLayout>

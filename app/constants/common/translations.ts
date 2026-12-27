@@ -1,3 +1,4 @@
+import type { NAVIGATION_SECTIONS } from '~/constants/common/navigation';
 import type { Language } from '~/types/language/language';
 
 interface Translation {
@@ -5,6 +6,9 @@ interface Translation {
   description: string;
   skipLink: string;
   languageNavigation: string;
+  sectionNavigation: string;
+  menu: string;
+  sections: Record<(typeof NAVIGATION_SECTIONS)[number], string>;
   download: string;
   github: string;
   diagram: {
@@ -21,6 +25,9 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       'Project Gameface is a free, open-source accessibility tool that lets you control your computer with head movements and facial gestures using a regular webcam.',
     skipLink: 'Skip to content',
     languageNavigation: 'Language',
+    sectionNavigation: 'Main navigation',
+    menu: 'Menu',
+    sections: { features: 'Features' },
     download: 'Download for Windows',
     github: 'View on GitHub',
     diagram: {
@@ -36,6 +43,9 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       'Project Gameface — бесплатное приложение с открытым исходным кодом, которое позволяет управлять компьютером движениями головы и лицевыми жестами с помощью обычной веб-камеры.',
     skipLink: 'Перейти к содержимому',
     languageNavigation: 'Язык',
+    sectionNavigation: 'Основная навигация',
+    menu: 'Меню',
+    sections: { features: 'Возможности' },
     download: 'Скачать для Windows',
     github: 'Открыть на GitHub',
     diagram: {

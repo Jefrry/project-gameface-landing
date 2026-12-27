@@ -1,6 +1,6 @@
 ---
-import { PROJECT_REPOSITORY_URL } from '~/constants/site/site';
-import { TRANSLATIONS } from '~/constants/site/translations';
+import { PROJECT_REPOSITORY_URL } from '~/constants/common/site';
+import { TRANSLATIONS } from '~/constants/common/translations';
 import type { Language } from '~/types/language/language';
 import GestureDiagram from './GestureDiagram.astro';
 
@@ -13,7 +13,7 @@ const copy = TRANSLATIONS[language];
 ---
 
 <section
-  class="shell pt-[45px] pb-[45px] hero-tablet:pt-[72px]"
+  class="shell pt-[45px] hero-tablet:pt-[72px]"
   aria-labelledby="hero-title"
 >
   <div

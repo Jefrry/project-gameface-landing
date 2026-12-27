@@ -1,0 +1,26 @@
+---
+import { NAVIGATION_SECTIONS } from '~/constants/common/navigation';
+import { TRANSLATIONS } from '~/constants/common/translations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+  class: string;
+}
+
+const { language, class: className } = Astro.props;
+const { sectionNavigation, sections } = TRANSLATIONS[language];
+---
+
+<nav aria-label={sectionNavigation} class={className}>
+  {
+    NAVIGATION_SECTIONS.map((section) => (
+      <a
+        href={`#${section}`}
+        class="inline-flex min-h-11 items-center text-[0.94rem] font-semibold text-[#334155] hover:text-brand"
+      >
+        {sections[section]}
+      </a>
+    ))
+  }
+</nav>
