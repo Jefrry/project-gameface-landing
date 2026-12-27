@@ -4,6 +4,10 @@
 
 Issues and specs are tracked as local Markdown files under `.scratch/`. See `docs/agents/issue-tracker.md`.
 
+### Ticket completion
+
+After verification, check off the completed acceptance criteria in the ticket and record the results and any remaining limitations. Leave changes unstaged and suggest a commit message. The repository owner commits manually.
+
 ### Triage labels
 
 Use the five default triage labels. See `docs/agents/triage-labels.md`.
