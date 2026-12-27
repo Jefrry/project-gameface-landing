@@ -1,4 +1,5 @@
 import type { NAVIGATION_SECTIONS } from '~/constants/common/navigation';
+import { HOW_IT_WORKS_TRANSLATIONS } from '~/constants/home/howItWorks';
 import type { Language } from '~/types/language/language';
 
 interface Translation {
@@ -27,7 +28,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     languageNavigation: 'Language',
     sectionNavigation: 'Main navigation',
     menu: 'Menu',
-    sections: { features: 'Features' },
+    sections: { features: 'Features', how: HOW_IT_WORKS_TRANSLATIONS.en.title },
     download: 'Download for Windows',
     github: 'View on GitHub',
     diagram: {
@@ -45,7 +46,10 @@ export const TRANSLATIONS: Record<Language, Translation> = {
     languageNavigation: 'Язык',
     sectionNavigation: 'Основная навигация',
     menu: 'Меню',
-    sections: { features: 'Возможности' },
+    sections: {
+      features: 'Возможности',
+      how: HOW_IT_WORKS_TRANSLATIONS.ru.title,
+    },
     download: 'Скачать для Windows',
     github: 'Открыть на GitHub',
     diagram: {
