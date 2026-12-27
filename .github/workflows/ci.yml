@@ -40,4 +40,21 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Build and test
-        run: pnpm test
+        run: pnpm test --reporter=github,html,list
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+
+      - name: Save Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+
+      - name: Save prelaunch site
+        uses: actions/upload-artifact@v7
+        with:
+          name: gameface-prelaunch
+          path: dist/
+          if-no-files-found: error
