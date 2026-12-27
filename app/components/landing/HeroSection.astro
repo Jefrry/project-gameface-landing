@@ -1,0 +1,80 @@
+---
+import { PROJECT_REPOSITORY_URL } from '~/constants/site/site';
+import { TRANSLATIONS } from '~/constants/site/translations';
+import type { Language } from '~/types/language/language';
+import GestureDiagram from './GestureDiagram.astro';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const copy = TRANSLATIONS[language];
+---
+
+<section
+  class="shell pt-[45px] pb-[45px] hero-tablet:pt-[72px]"
+  aria-labelledby="hero-title"
+>
+  <div
+    class="mx-auto flex max-w-[870px] flex-col items-center gap-[17px] text-center hero-tablet:gap-[22px]"
+  >
+    <h1
+      id="hero-title"
+      class="text-[clamp(2.15rem,8vw,3.8rem)] leading-[1.13] font-[750] tracking-[-0.035em] text-balance wrap-anywhere hero-tablet:text-[clamp(2.35rem,5.2vw,4.65rem)]"
+    >
+      {copy.title}
+    </h1>
+    <p
+      class="max-w-[720px] text-[1.04rem] leading-[1.6] text-muted hero-tablet:text-[clamp(1rem,1.7vw,1.21rem)] hero-tablet:leading-[1.65]"
+    >
+      {copy.description}
+    </p>
+    <div
+      class="mt-1 grid w-full gap-2.5 hero-narrow:flex hero-narrow:w-auto hero-narrow:flex-wrap hero-narrow:justify-center hero-tablet:gap-3"
+    >
+      <button
+        type="button"
+        disabled
+        class="hero-action border-transparent bg-action text-white shadow-[0_3px_8px_#185abc20]"
+      >
+        <svg
+          class="size-[21px] shrink-0"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 5l9-1.3v7.6H2V5zm10.4-1.5L22 2v9.3h-9.6V3.5zM2 12.7h9v7.6L2 19v-6.3zm10.4 0H22V22l-9.6-1.5v-7.8z"
+          ></path>
+        </svg>
+        {copy.download}
+      </button>
+      <a
+        href={PROJECT_REPOSITORY_URL}
+        class="hero-action border-[#9ebbe3] bg-white text-brand hover:border-brand hover:bg-[#eef5ff] motion-safe:transition-colors"
+      >
+        <svg
+          class="size-[21px] shrink-0"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1.07.07 1.63 1.1 1.63 1.1.89 1.52 2.34 1.08 2.91.82.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.39.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.59c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+          ></path>
+        </svg>
+        {copy.github}
+      </a>
+    </div>
+  </div>
+  <GestureDiagram {language} />
+</section>
+
+<style>
+  @reference '../../assets/css/main.css';
+
+  .hero-action {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] border px-[15px] py-[13px] text-center text-[0.98rem] leading-tight font-bold hero-tablet:min-h-[54px] hero-tablet:px-[22px] hero-tablet:py-3.5;
+  }
+</style>

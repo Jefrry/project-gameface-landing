@@ -1,0 +1,37 @@
+---
+import '~/assets/css/main.css';
+import Header from '~/components/site/Header.astro';
+import { SITE_ICON, SITE_NAME } from '~/constants/site/site';
+import { TRANSLATIONS } from '~/constants/site/translations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+  title: string;
+  description: string;
+}
+
+const { language, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={SITE_ICON} />
+    <title>{title} | {SITE_NAME}</title>
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="sr-only z-20 rounded-lg border-2 border-brand bg-white px-4 py-3 text-brand focus:not-sr-only focus:fixed focus:top-2.5 focus:left-2.5"
+    >
+      {TRANSLATIONS[language].skipLink}
+    </a>
+    <Header {language} />
+    <slot />
+  </body>
+</html>

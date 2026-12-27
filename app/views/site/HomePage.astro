@@ -1,0 +1,19 @@
+---
+import HeroSection from '~/components/landing/HeroSection.astro';
+import { TRANSLATIONS } from '~/constants/site/translations';
+import DefaultLayout from '~/layouts/default.astro';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { title, description } = TRANSLATIONS[language];
+---
+
+<DefaultLayout {language} {title} {description}>
+  <main id="content" tabindex="-1">
+    <HeroSection {language} />
+  </main>
+</DefaultLayout>

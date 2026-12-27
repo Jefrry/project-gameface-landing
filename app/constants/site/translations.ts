@@ -1,0 +1,48 @@
+import type { Language } from '~/types/language/language';
+
+interface Translation {
+  title: string;
+  description: string;
+  skipLink: string;
+  languageNavigation: string;
+  download: string;
+  github: string;
+  diagram: {
+    gestures: string;
+    control: string;
+    description: string;
+  };
+}
+
+export const TRANSLATIONS: Record<Language, Translation> = {
+  en: {
+    title: 'Control your computer hands-free',
+    description:
+      'Project Gameface is a free, open-source accessibility tool that lets you control your computer with head movements and facial gestures using a regular webcam.',
+    skipLink: 'Skip to content',
+    languageNavigation: 'Language',
+    download: 'Download for Windows',
+    github: 'View on GitHub',
+    diagram: {
+      gestures: 'Facial gestures',
+      control: 'Computer control',
+      description:
+        'Project Gameface recognizes facial gestures to control the computer.',
+    },
+  },
+  ru: {
+    title: 'Управляйте компьютером без рук',
+    description:
+      'Project Gameface — бесплатное приложение с открытым исходным кодом, которое позволяет управлять компьютером движениями головы и лицевыми жестами с помощью обычной веб-камеры.',
+    skipLink: 'Перейти к содержимому',
+    languageNavigation: 'Язык',
+    download: 'Скачать для Windows',
+    github: 'Открыть на GitHub',
+    diagram: {
+      gestures: 'Лицевые жесты',
+      control: 'Управление компьютером',
+      description:
+        'Project Gameface распознаёт лицевые жесты для управления компьютером.',
+    },
+  },
+};

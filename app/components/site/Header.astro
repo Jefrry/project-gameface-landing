@@ -1,0 +1,54 @@
+---
+import { LANGUAGES } from '~/constants/language/language';
+import { SITE_ICON, SITE_NAME } from '~/constants/site/site';
+import { TRANSLATIONS } from '~/constants/site/translations';
+import type { Language } from '~/types/language/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { languageNavigation } = TRANSLATIONS[language];
+---
+
+<header
+  class="sticky top-0 z-10 border-b border-[#e8edf4] bg-white/97 backdrop-blur-md"
+>
+  <div
+    class="shell flex min-h-16 flex-wrap items-center justify-between gap-x-2 py-1 hero-tablet:min-h-[76px]"
+  >
+    <a
+      href={LANGUAGES[language].path}
+      class="inline-flex min-h-11 items-center gap-1.5 text-[0.89rem] leading-tight font-[760] tracking-[-0.035em] hero-tablet:gap-2.5 hero-tablet:text-[1.07rem]"
+    >
+      <img
+        src={SITE_ICON}
+        width="128"
+        height="128"
+        alt=""
+        class="size-[34px] shrink-0 hero-tablet:size-10"
+      />
+      <span lang="en">{SITE_NAME}</span>
+    </a>
+    <nav
+      aria-label={languageNavigation}
+      class="flex items-center rounded-[9px] hero-tablet:border hero-tablet:border-line hero-tablet:p-[3px]"
+    >
+      {
+        Object.entries(LANGUAGES).map(([code, { path, name }]) => (
+          <a
+            href={path}
+            lang={code}
+            hreflang={code}
+            aria-current={code === language ? 'page' : undefined}
+            class="grid min-h-11 min-w-11 place-items-center rounded-md px-2 text-[0.83rem] font-bold text-[#536274] hover:underline aria-[current=page]:bg-blue-soft aria-[current=page]:text-[#0b418f] aria-[current=page]:underline"
+          >
+            {code.toUpperCase()}
+            <span class="sr-only"> — {name}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

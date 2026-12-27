@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="166" viewBox="0 0 240 166" fill="none">
+  <rect x="39" y="6" width="162" height="154" rx="25" fill="#F0F6FF"/>
+  <path d="M52 39V23h16m104 0h16v16M52 127v16h16m104 0h16v-16" stroke="#A5C5F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- The asymmetric face follows the original Project Gameface icon, rather than a generic face outline. -->
+  <g transform="translate(64 20) scale(.91)" stroke="#4285F4" stroke-width="5.6" stroke-linejoin="round">
+    <path d="M6 17Q21 3 37 17M73 17Q88 3 104 17"/>
+    <path d="M55 52l9 13c2 4 0 6-4 6h-5"/>
+    <path d="M43 90q13 10 25 0"/>
+    <path d="M114 24v38c0 34-29 61-61 61"/>
+    <g fill="#4285F4" stroke="none"><circle cx="21" cy="33" r="5.8"/><circle cx="87" cy="33" r="5.8"/></g>
+  </g>
+  <g fill="#1764D5" stroke="#fff" stroke-width="1.7">
+    <circle cx="69.5" cy="35.5" r="3.5"/><circle cx="97.7" cy="35.5" r="3.5"/>
+    <circle cx="130.4" cy="35.5" r="3.5"/><circle cx="158.6" cy="35.5" r="3.5"/>
+    <circle cx="114" cy="67.3" r="3.5"/><circle cx="123" cy="84.6" r="3.5"/>
+    <circle cx="103.1" cy="101.9" r="3.5"/><circle cx="125.9" cy="101.9" r="3.5"/>
+    <circle cx="167.7" cy="76.4" r="3.5"/><circle cx="143.2" cy="120.4" r="3.5"/>
+    <circle cx="112.2" cy="131.9" r="3.5"/>
+  </g>
+</svg>
