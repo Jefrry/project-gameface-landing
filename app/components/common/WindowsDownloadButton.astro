@@ -4,16 +4,18 @@ import type { Language } from '~/types/language/language';
 
 interface Props {
   language: Language;
+  descriptionId: string;
   focusable?: boolean;
 }
 
-const { language, focusable = false } = Astro.props;
+const { language, descriptionId, focusable = false } = Astro.props;
 ---
 
 <button
   type="button"
   disabled={!focusable}
   aria-disabled={focusable ? 'true' : undefined}
+  aria-describedby={descriptionId}
   class="action-button border-transparent bg-action text-white shadow-[0_3px_8px_#185abc20]"
 >
   <svg

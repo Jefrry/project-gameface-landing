@@ -17,7 +17,7 @@ const { sectionNavigation, sections } = TRANSLATIONS[language];
     NAVIGATION_SECTIONS.map((section) => (
       <a
         href={`#${section}`}
-        class="inline-flex min-h-11 items-center text-[0.94rem] font-semibold text-[#334155] hover:text-brand"
+        class="inline-flex min-h-11 min-w-[44px] items-center text-[0.94rem] font-semibold wrap-anywhere text-[#334155] hover:text-brand hero-tablet:justify-center"
       >
         {sections[section]}
       </a>

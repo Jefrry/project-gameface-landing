@@ -17,7 +17,7 @@ const { title, cards } = FEATURE_TRANSLATIONS[Astro.props.language];
   <h2
     id={FEATURES_ID}
     tabindex="-1"
-    class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance hero-tablet:mb-[34px]"
+    class="mb-6 text-center text-[clamp(1.9rem,3.3vw,3rem)] leading-[1.13] font-[720] tracking-[-0.035em] text-balance wrap-anywhere hero-tablet:mb-[34px]"
   >
     {title}
   </h2>
@@ -36,7 +36,7 @@ const { title, cards } = FEATURE_TRANSLATIONS[Astro.props.language];
               height="26"
             />
           </div>
-          <div class="min-w-0">
+          <div class="min-w-0 max-w-full">
             <h3 class="mt-0.5 mb-[5px] text-[1.07rem] leading-[1.13] font-bold tracking-[-0.035em] wrap-break-word hero-narrow:mt-0 hero-narrow:mb-2 hero-narrow:text-[1.13rem]">
               {cards[feature].title}
             </h3>

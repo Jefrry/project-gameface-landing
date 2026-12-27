@@ -11,6 +11,7 @@ interface Translation {
   menu: string;
   sections: Record<(typeof NAVIGATION_SECTIONS)[number], string>;
   download: string;
+  downloadUnavailable: string;
   github: string;
   footerAttribution: string;
   diagram: {
@@ -35,6 +36,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       faq: 'FAQ',
     },
     download: 'Download for Windows',
+    downloadUnavailable: 'The download is not available yet.',
     github: 'View on GitHub',
     footerAttribution: 'Based on the original project by Google',
     diagram: {
@@ -58,6 +60,7 @@ export const TRANSLATIONS: Record<Language, Translation> = {
       faq: 'FAQ',
     },
     download: 'Скачать для Windows',
+    downloadUnavailable: 'Скачивание пока недоступно.',
     github: 'Открыть на GitHub',
     footerAttribution: 'Основано на оригинальном проекте Google',
     diagram: {

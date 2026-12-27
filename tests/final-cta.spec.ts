@@ -5,18 +5,40 @@ const locales = [
     path: '/',
     title: 'Ready to get started?',
     download: 'Download for Windows',
+    unavailable: 'The download is not available yet.',
     attribution: 'Based on the original project by Google',
   },
   {
     path: '/ru/',
     title: 'Готовы попробовать Project Gameface?',
     download: 'Скачать для Windows',
+    unavailable: 'Скачивание пока недоступно.',
     attribution: 'Основано на оригинальном проекте Google',
   },
 ] as const;
 
 for (const copy of locales) {
   test.describe(copy.path, () => {
+    test('explains why both download buttons are disabled', async ({
+      page,
+    }) => {
+      await page.goto(copy.path);
+      const downloads = page.getByRole('button', {
+        name: copy.download,
+        exact: true,
+      });
+      await expect(downloads).toHaveCount(2);
+      const notices = page.getByText(copy.unavailable, { exact: true });
+      await expect(notices).toHaveCount(2);
+      for (const notice of await notices.all()) {
+        await expect(notice).toBeVisible();
+      }
+      for (const button of await downloads.all()) {
+        await expect(button).toBeDisabled();
+        await expect(button).toHaveAccessibleDescription(copy.unavailable);
+      }
+    });
+
     test('shows only the repository, license and attribution in the static footer', async ({
       page,
     }) => {
