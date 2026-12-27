@@ -59,16 +59,20 @@
 
 @layer base {
   html {
+    --mobile-menu-max-height: min(50dvh, 10rem);
+    --header-scroll-padding: 5.75rem;
     color-scheme: light;
     color: var(--color-ink);
     background: white;
     line-height: 1.6;
-    scroll-padding-block-start: 5.75rem;
+    scroll-padding-block-start: var(--header-scroll-padding);
   }
 
   html:has([data-mobile-menu][open]) {
     @variant max-hero-tablet {
-      scroll-padding-block-start: 12rem;
+      scroll-padding-block-start: calc(
+        var(--header-scroll-padding) + var(--mobile-menu-max-height)
+      );
     }
   }
 
