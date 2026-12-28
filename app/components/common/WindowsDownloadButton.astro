@@ -1,21 +1,17 @@
 ---
+import { WINDOWS_DOWNLOAD_URL } from '~/constants/common/site';
 import { TRANSLATIONS } from '~/constants/common/translations';
 import type { Language } from '~/types/language/language';
 
 interface Props {
   language: Language;
-  descriptionId: string;
-  focusable?: boolean;
 }
 
-const { language, descriptionId, focusable = false } = Astro.props;
+const { language } = Astro.props;
 ---
 
-<button
-  type="button"
-  disabled={!focusable}
-  aria-disabled={focusable ? 'true' : undefined}
-  aria-describedby={descriptionId}
+<a
+  href={WINDOWS_DOWNLOAD_URL}
   class="action-button border-transparent bg-action text-white shadow-[0_3px_8px_#185abc20]"
 >
   <svg
@@ -29,4 +25,4 @@ const { language, descriptionId, focusable = false } = Astro.props;
     ></path>
   </svg>
   {TRANSLATIONS[language].download}
-</button>
+</a>

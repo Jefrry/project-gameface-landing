@@ -1,6 +1,5 @@
 ---
 import WindowsDownloadButton from '~/components/common/WindowsDownloadButton.astro';
-import { TRANSLATIONS } from '~/constants/common/translations';
 import { FINAL_CTA_TITLES } from '~/constants/home/finalCtaTranslations';
 import type { Language } from '~/types/language/language';
 
@@ -25,14 +24,7 @@ const { language } = Astro.props;
       {FINAL_CTA_TITLES[language]}
     </h2>
     <div class="mt-1 grid w-full gap-2 hero-narrow:w-auto">
-      <WindowsDownloadButton
-        {language}
-        descriptionId="final-download-note"
-        focusable
-      />
-      <p id="final-download-note" class="text-sm text-muted">
-        {TRANSLATIONS[language].downloadUnavailable}
-      </p>
+      <WindowsDownloadButton {language} />
     </div>
   </div>
 </section>

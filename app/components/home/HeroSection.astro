@@ -34,7 +34,7 @@ const copy = TRANSLATIONS[language];
     <div
       class="mt-1 grid w-full gap-2.5 hero-narrow:flex hero-narrow:w-auto hero-narrow:flex-wrap hero-narrow:justify-center hero-tablet:gap-3"
     >
-      <WindowsDownloadButton {language} descriptionId="hero-download-note" />
+      <WindowsDownloadButton {language} />
       <a
         href={PROJECT_REPOSITORY_URL}
         class="action-button border-[#9ebbe3] bg-white text-brand hover:border-brand hover:bg-[#eef5ff] motion-safe:transition-colors"
@@ -52,9 +52,6 @@ const copy = TRANSLATIONS[language];
         {copy.github}
       </a>
     </div>
-    <p id="hero-download-note" class="text-sm text-muted">
-      {copy.downloadUnavailable}
-    </p>
   </div>
   <GestureDiagram {language} />
 </section>

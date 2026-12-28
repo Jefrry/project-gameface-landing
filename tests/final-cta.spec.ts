@@ -1,41 +1,38 @@
 import { expect, test } from '@playwright/test';
 
+const downloadURL =
+  'https://github.com/Jefrry/project-gameface/releases/latest/download/project-gameface-windows-x64.zip';
+
 const locales = [
   {
     path: '/',
     title: 'Ready to get started?',
     download: 'Download for Windows',
-    unavailable: 'The download is not available yet.',
     attribution: 'Based on the original project by Google',
   },
   {
     path: '/ru/',
     title: 'Готовы попробовать Project Gameface?',
     download: 'Скачать для Windows',
-    unavailable: 'Скачивание пока недоступно.',
     attribution: 'Основано на оригинальном проекте Google',
   },
 ] as const;
 
 for (const copy of locales) {
   test.describe(copy.path, () => {
-    test('explains why both download buttons are disabled', async ({
+    test('links both download controls to the latest Windows archive', async ({
       page,
     }) => {
       await page.goto(copy.path);
-      const downloads = page.getByRole('button', {
+      const downloads = page.getByRole('link', {
         name: copy.download,
         exact: true,
       });
       await expect(downloads).toHaveCount(2);
-      const notices = page.getByText(copy.unavailable, { exact: true });
-      await expect(notices).toHaveCount(2);
-      for (const notice of await notices.all()) {
-        await expect(notice).toBeVisible();
-      }
-      for (const button of await downloads.all()) {
-        await expect(button).toBeDisabled();
-        await expect(button).toHaveAccessibleDescription(copy.unavailable);
+      for (const download of await downloads.all()) {
+        await expect(download).toBeVisible();
+        await expect(download).toBeEnabled();
+        await expect(download).toHaveAttribute('href', downloadURL);
       }
     });
 
@@ -44,7 +41,7 @@ for (const copy of locales) {
     }) => {
       await page.goto(copy.path);
       await expect(
-        page.getByRole('region', { name: copy.title }).getByRole('button', {
+        page.getByRole('region', { name: copy.title }).getByRole('link', {
           name: copy.download,
         }),
       ).toBeVisible();
@@ -78,7 +75,7 @@ for (const copy of locales) {
       await page.goto(copy.path);
       const download = page
         .getByRole('region', { name: copy.title })
-        .getByRole('button', { name: copy.download });
+        .getByRole('link', { name: copy.download });
       const links = page.getByRole('contentinfo').getByRole('link');
 
       for (const width of [320, 1440]) {
@@ -108,43 +105,16 @@ for (const copy of locales) {
       }
     });
 
-    test.describe('with JavaScript enabled', () => {
-      test.use({ javaScriptEnabled: true });
-
-      test('ends main content with an inactive Windows download', async ({
-        page,
-      }) => {
-        await page.goto(copy.path);
-        const cta = page.getByRole('region', { name: copy.title });
-        await expect(cta.and(page.locator('main > :last-child'))).toBeVisible();
-        await expect(cta.getByRole('heading', { level: 2 })).toHaveText(
-          copy.title,
-        );
-        const button = cta.getByRole('button', {
-          name: copy.download,
-          exact: true,
-        });
-        await expect(button).toBeDisabled();
-        await page.waitForLoadState('networkidle');
-
-        const effects: string[] = [];
-        page.on('request', (request) => effects.push(request.url()));
-        page.on('framenavigated', (frame) => effects.push(frame.url()));
-        page.on('download', (download) =>
-          effects.push(download.suggestedFilename()),
-        );
-        page.on('dialog', async (dialog) => {
-          effects.push(dialog.message());
-          await dialog.dismiss();
-        });
-
-        await button.click({ force: true });
-        await button.press('Enter');
-        await button.press('Space');
-        await expect(page).toHaveURL(copy.path);
-        await expect(cta.getByRole('status')).toBeHidden();
-        expect(effects).toEqual([]);
-      });
+    test('ends main content with the Windows download', async ({ page }) => {
+      await page.goto(copy.path);
+      const cta = page.getByRole('region', { name: copy.title });
+      await expect(cta.and(page.locator('main > :last-child'))).toBeVisible();
+      await expect(cta.getByRole('heading', { level: 2 })).toHaveText(
+        copy.title,
+      );
+      await expect(
+        cta.getByRole('link', { name: copy.download, exact: true }),
+      ).toBeVisible();
     });
   });
 }

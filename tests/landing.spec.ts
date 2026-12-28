@@ -70,8 +70,8 @@ for (const copy of locales) {
       await expect(
         main
           .getByRole('region', { name: copy.heading })
-          .getByRole('button', { name: copy.download }),
-      ).toBeDisabled();
+          .getByRole('link', { name: copy.download }),
+      ).toBeVisible();
       await expect(
         main.getByRole('link', { name: copy.github }),
       ).toHaveAttribute('href', 'https://github.com/Jefrry/project-gameface');
@@ -104,9 +104,14 @@ for (const copy of locales) {
       await expect(skip).toBeFocused();
       await expect(skip).toBeInViewport();
       await page.keyboard.press('Enter');
-      await expect(page.getByRole('main')).toBeFocused();
+      const main = page.getByRole('main');
+      await expect(main).toBeFocused();
       await page.keyboard.press('Tab');
-      await expect(page.getByRole('link', { name: copy.github })).toBeFocused();
+      await expect(
+        main.getByRole('region', { name: copy.heading }).getByRole('link', {
+          name: copy.download,
+        }),
+      ).toBeFocused();
     });
 
     test('fits mobile, tablet and desktop widths with the approved diagram spacing', async ({
@@ -252,10 +257,12 @@ for (const copy of locales) {
             width === 320
               ? [brand, ...languages, menu]
               : [brand, ...sections, ...languages];
+          const downloads = main.getByRole('link', { name: copy.download });
           const contentStops = [
+            downloads.first(),
             github,
             ...(await questions.all()),
-            main.getByRole('button', { name: copy.download }).last(),
+            downloads.last(),
             footer.getByRole('link', { name: 'GitHub' }),
             footer.getByRole('link', { name: 'Apache 2.0' }),
           ];
@@ -297,7 +304,7 @@ for (const copy of locales) {
           await page.keyboard.press('Enter');
           await expect(main).toBeFocused();
           await page.keyboard.press('Tab');
-          await expect(github).toBeFocused();
+          await expect(downloads.first()).toBeFocused();
 
           if (width === 320) {
             await menu.press('Enter');
